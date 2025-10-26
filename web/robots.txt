@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Sitemap: https://pishrogamkhodro.com/sitemap.xml
+
+# Block admin/sensitive areas if any
+Disallow: /admin/

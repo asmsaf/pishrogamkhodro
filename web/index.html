@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Pishro Gam Khodro">
+  
+  <!-- iOS meta tags & icons -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="pishro_gam">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Pishro Gam Khodro</title>
+  <link rel="manifest" href="manifest.json">
+  
+  <script>
+    function openEnamad() {
+      window.open('https://trustseal.enamad.ir/?id=654074&Code=JcuqYBVfwJujbp9ixPFXwIgw5UdySI2I', '_blank');
+    }
+  </script>
+
+  <!-- Define fonts locally BEFORE Flutter loads -->
+  <style>
+    @font-face {
+      font-family: 'Vazir';
+      src: url('assets/fonts/Vazir-Regular-FD.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    
+    @font-face {
+      font-family: 'Vazir';
+      src: url('assets/fonts/Vazir-Bold-FD.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Helvetica';
+      src: url('assets/fonts/Helvetica.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    
+    @font-face {
+      font-family: 'Helvetica';
+      src: url('assets/fonts/Helvetica-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    html, body {
+      font-family: 'Vazir', 'Helvetica', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .material-icons {
+      font-family: 'Material Icons' !important;
+    }
+    
+    .loading {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f5f5f5;
+    }
+    
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 3px solid #009999;
+      border-radius: 50%;
+      border-top-color: transparent;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading" class="loading">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <script src="flutter.js" defer></script>
+  <script>
+    var serviceWorkerVersion = null;
+    
+    window.addEventListener('load', function(ev) {
+      var loadingElement = document.getElementById('loading');
+      
+      _flutter.loader.loadEntrypoint({
+        serviceWorker: {
+          serviceWorkerVersion: serviceWorkerVersion,
+        },
+        onEntrypointLoaded: function(engineInitializer) {
+          let config = {
+            renderer: 'canvaskit',
+          };
+          
+          engineInitializer.initializeEngine(config).then(function(appRunner) {
+            if (loadingElement) {
+              loadingElement.style.display = 'none';
+            }
+            appRunner.runApp();
+          }).catch(function(error) {
+            console.error('Failed to initialize Flutter engine:', error);
+            if (loadingElement) {
+              loadingElement.innerHTML = '<p>Failed to load application</p>';
+            }
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

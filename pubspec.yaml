@@ -1,0 +1,53 @@
+# pubspec.yaml
+name: pishrogamkhodro
+description: Automotive service website
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+    
+  # Core packages
+  http: ^1.5.0
+  provider: ^6.1.2
+  go_router: ^14.0.0
+  shared_preferences: ^2.2.3
+  
+  # UI packages
+  cached_network_image: ^3.4.1
+  shimmer: ^3.0.0
+  carousel_slider: ^5.0.0
+  # google_fonts: ^6.2.1
+  flutter_svg: ^2.0.10
+  url_launcher: ^6.2.5
+  
+  
+  # Responsive design
+  responsive_framework: ^1.5.1
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/fonts/  # Add this line
+  fonts:
+    - family: Helvetica
+      fonts:
+      - asset: assets/fonts/Helvetica.ttf
+      - asset: assets/fonts/Helvetica-Bold.ttf
+
+    - family: Vazir
+      fonts:
+        - asset: assets/fonts/Vazir-Regular-FD.ttf
+        - asset: assets/fonts/Vazir-Bold-FD.ttf
+          weight: 700
